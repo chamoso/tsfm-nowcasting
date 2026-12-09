@@ -1,0 +1,37 @@
+seed: 42
+sample:
+  train_start: "1990-01-01"
+  nowcast_start: "2005-01-01"
+  nowcast_end: "2024-12-31"
+target:
+  fred_id: GDPC1
+  transform: "400 * diff(log(x))"
+  reference: second_release
+series:
+  - {fred_id: PAYEMS,   freq: M, tcode: 5, note: "payrolls"}
+  - {fred_id: CPIAUCSL, freq: M, tcode: 5, note: "CPI"}
+  - {fred_id: PCEPI,    freq: M, tcode: 5, note: "PCE deflator"}
+  - {fred_id: INDPRO,   freq: M, tcode: 5, note: "industrial production"}
+  - {fred_id: UNRATE,   freq: M, tcode: 2, note: "unemployment"}
+  - {fred_id: HOUST,    freq: M, tcode: 4, note: "housing starts"}
+  - {fred_id: PERMIT,   freq: M, tcode: 4, note: "building permits"}
+  - {fred_id: RSAFS,    freq: M, tcode: 5, note: "retail sales"}
+  - {fred_id: DSPIC96,  freq: M, tcode: 5, note: "real disposable income"}
+  - {fred_id: UMCSENT,  freq: M, tcode: 2, note: "consumer sentiment (University of Michigan)"}
+  - {fred_id: ICSA,     freq: M, native_freq: W, tcode: 5, note: "initial claims SA; FRED server-side monthly average = FRED-MD CLAIMSx (replaces invalid mnemonic)"}
+  - {fred_id: AWHMAN,   freq: M, tcode: 2, note: "hours worked mfg"}
+  - {fred_id: DGORDER,  freq: M, tcode: 5, note: "new orders durables (replaces invalid FRED-MD mnemonic AMDMNOx)"}
+  - {fred_id: PPIACO,   freq: M, tcode: 5, note: "PPI all commodities"}
+  - {fred_id: TCU,      freq: M, tcode: 2, note: "capacity utilization"}
+  - {fred_id: BAA10Y,   freq: M, native_freq: D, tcode: 2, note: "credit spread (FRED-MD); daily -> monthly average server-side"}
+  - {fred_id: T10YFF,   freq: M, native_freq: D, tcode: 2, note: "term spread (FRED-MD); daily -> monthly average server-side"}
+  - {fred_id: CPF3M,    freq: M, tcode: 2, note: "CP-Tbill spread (FRED-MD)"}
+  - {fred_id: DCOILWTICO, freq: M, native_freq: D, tcode: 5, note: "WTI oil; daily -> monthly average server-side"}
+  - {fred_id: DEXUSEU,  freq: M, native_freq: D, tcode: 5, note: "USD/EUR; daily -> monthly average server-side"}
+  - {fred_id: EXPGS,    freq: Q, tcode: 5, note: "exports"}
+  - {fred_id: IMPGS,    freq: Q, tcode: 5, note: "imports"}
+  - {fred_id: BUSLOANS, freq: M, tcode: 5, note: "business loans"}
+cache_dir: data/raw
+processed_dir: data/processed
+coverage_csv: results/m0_data_coverage.csv
+download_manifest: data/raw/manifest.json

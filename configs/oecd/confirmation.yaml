@@ -1,0 +1,16 @@
+candidates: [AUS, AUT, BEL, CAN, CHE, CHL, COL, CRI, CZE, DEU, DNK, ESP, EST, FIN, FRA,
+             GBR, GRC, HUN, IRL, ISL, ISR, ITA, JPN, KOR, LTU, LUX, LVA, MEX, NLD, NOR,
+             NZL, POL, PRT, SVK, SVN, SWE, TUR]
+tcodes: {PRVM: 5, TOVM: 5, UNEMP: 2, CP: 5, EX: 5, IM: 5, EMP: 5, LI_AA: 2}
+sample: {train_start: "1990-01-01", nowcast_start: "2005-01-01", nowcast_end: "2025-12-31"}
+dfm_selection: {k_factors: [1, 2], factor_orders: [1, 2], criterion: bic, maxiter: 200}
+window_quarters: 20
+output_root: results_oecd
+alpha: 0.10
+hac_lags: 4
+families:
+  O1_scarcity_calm:  {regime: w20, models: zero_shot_tsfm, against: [dfm, bridge], episodes: [normal]}
+  O2_hybrid:         {regime: expanding,
+                      models: ["hybrid_dfm:chronos", "hybrid_dfm:lagllama", "hybrid_dfm:chronos2", "hybrid_dfm:timesfm"],
+                      against: [dfm, "hybrid_dfm:ar"], episodes: [full]}
+  O3_headline:       {regime: expanding, models: zero_shot_tsfm, against: [dfm], episodes: [full, normal]}

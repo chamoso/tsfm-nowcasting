@@ -1,0 +1,32 @@
+extends: configs/experiment_us.yaml
+region: euro_area
+data_config: configs/data_intl.yaml
+nowcast:
+  frequency: weekly
+  weeks_before_release: 13
+models:
+  econ:
+    bridge: {min_obs: 12}
+    midas:  {n_lags: 9, min_obs: 12, pool: per_indicator}
+    midas_diffusion: {base: midas, n_lags: 9, min_obs: 12, pool: diffusion_index}
+    dfm:    {k_factors: 2, factor_order: 2, min_obs: 16, maxiter: 200, min_series_obs: 18}
+    dfm_k1: {base: dfm, k_factors: 1, factor_order: 1, min_obs: 16, maxiter: 200, min_series_obs: 18}
+  ml:
+    random_forest: {n_estimators: 500, max_depth: null}
+    xgboost: {n_estimators: 800, max_depth: 4, learning_rate: 0.05}
+  tsfm:
+    chronos: {repo: "amazon/chronos-bolt-base", modes: [zero_shot]}
+    lagllama: {checkpoint: "lag-llama", modes: [zero_shot]}
+    timesfm: {repo: "google/timesfm-2.5-200m-pytorch", modes: [zero_shot],
+              strategies: [aggregate_q, masked_blocks, covariates]}
+    chronos2: {repo: "amazon/chronos-2", modes: [zero_shot],
+               strategies: [aggregate_q, masked_blocks, covariates]}
+  tsfm_frequency_strategy: [aggregate_q, masked_blocks]
+evaluation:
+  metrics: [rmse, mae]
+  dm_hac_lags: 4
+  mcs_alpha: 0.10
+  mcs_bootstrap: 2000
+  episodes:
+    covid: ["2020Q1", "2021Q2"]
+output_dir: results_intl

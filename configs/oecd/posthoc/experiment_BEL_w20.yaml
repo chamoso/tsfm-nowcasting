@@ -1,0 +1,28 @@
+extends: configs/experiment_us.yaml
+region: BEL
+data_config: configs/oecd/data_BEL.yaml
+output_dir: results_oecd/posthoc/BEL/w20
+ml_seeds: []
+training_window_quarters: 20
+models:
+  econ:
+    bridge:
+      min_obs: 12
+    midas:
+      n_lags: 9
+      min_obs: 12
+      pool: per_indicator
+    dfm:
+      k_factors: 1
+      factor_order: 2
+      min_obs: 16
+      maxiter: 200
+      min_series_obs: 24
+    mean: {}
+    ar1: {}
+    ridge_bridge:
+      min_obs: 12
+  ml: {}
+  fill:
+    last: {}
+    histmean: {}

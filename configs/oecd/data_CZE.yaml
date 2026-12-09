@@ -1,0 +1,28 @@
+source: oecd_rtdb
+country: CZE
+sample:
+  train_start: '1990-01-01'
+  nowcast_start: '2005-01-01'
+  nowcast_end: '2025-12-31'
+target:
+  fred_id: B1GQ_Q
+  transform: 400 * diff(log(x))
+  reference: second_release
+series:
+- fred_id: PRVM
+  freq: M
+  tcode: 5
+- fred_id: TOVM
+  freq: M
+  tcode: 5
+- fred_id: CP
+  freq: M
+  tcode: 5
+- fred_id: EX
+  freq: M
+  tcode: 5
+- fred_id: IM
+  freq: M
+  tcode: 5
+processed_dir: data/processed_oecd/CZE
+coverage_csv: results_oecd/CZE/m0_data_coverage.csv

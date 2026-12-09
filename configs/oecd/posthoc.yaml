@@ -1,0 +1,7 @@
+output_root: results_oecd/posthoc
+windows: [20, null]
+naive_fills: [last, histmean]
+bootstrap: {replications: 9999, block_quarters: 4, seed: 20261208}
+ci_levels: [0.90, 0.95]
+hac_lags_sensitivity: [0, 2, 4, 8]
+power: {alpha: 0.10, power: 0.80}

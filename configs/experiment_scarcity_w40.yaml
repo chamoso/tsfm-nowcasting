@@ -1,0 +1,13 @@
+extends: configs/experiment_us.yaml
+training_window_quarters: 40
+output_dir: results_scarcity/w40
+ml_seeds: []
+models:
+  econ:
+    bridge: {min_obs: 12}
+    midas:  {n_lags: 9, min_obs: 12, pool: per_indicator}
+    dfm:    {k_factors: 3, factor_order: 2, min_obs: 24, maxiter: 200, min_series_obs: 24}
+  ml:
+    random_forest: {n_estimators: 500, max_depth: null, min_obs: 20}
+    xgboost: {n_estimators: 800, max_depth: 4, learning_rate: 0.05, min_obs: 20}
+    lstm: {hidden: 64, layers: 1, epochs: 100, patience: 10, batch: 16, min_obs: 24}

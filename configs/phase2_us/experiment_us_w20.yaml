@@ -1,0 +1,12 @@
+extends: configs/experiment_scarcity_w20.yaml
+output_dir: results_phase2_us/w20
+ml_seeds: []
+models:
+  econ:
+    mean: {}
+    ar1: {}
+    ridge_bridge:
+      min_obs: 16
+  ml: {}
+  fill:
+    ar: {}

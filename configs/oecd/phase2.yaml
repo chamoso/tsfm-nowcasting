@@ -1,0 +1,18 @@
+output_root: results_oecd
+windows: [12, 20, 40, 60, null]
+confirmatory_window: 20
+alpha: 0.10
+hac_lags: 4
+failure_rule: {max_multiple: 10}
+pooled_min_country_rows: 4
+benchmarks: [mean, ar1, ridge_bridge, pooled_bridge]
+completed: ["chronos:masked_blocks", "chronos2:masked_blocks", "lagllama:masked_blocks", "timesfm:masked_blocks"]
+univariate: ["chronos:aggregate_q", "chronos2:aggregate_q", "lagllama:aggregate_q", "timesfm:aggregate_q"]
+ar_completed: "ar:masked_blocks"
+families:
+  P1_strong_benchmarks:  {window: 20,   models: completed,  against: benchmarks,   episodes: [normal]}
+  P1u_univariate:        {window: 20,   models: univariate, against: benchmarks,   episodes: [normal]}
+  P2_attribution:        {window: 20,   models: completed,  against: [ar_completed], episodes: [normal]}
+  P2x_attribution_long:  {window: null, models: completed,  against: [ar_completed], episodes: [normal]}
+  P4_dfm_short:          {window: 20,   models: zero_shot_tsfm, against: [dfm],    episodes: [normal]}
+dose_response: {comparators: [bridge, dfm], strategies: [completed, univariate], episode: normal}

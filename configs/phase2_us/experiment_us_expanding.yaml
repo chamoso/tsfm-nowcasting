@@ -1,0 +1,12 @@
+extends: configs/experiment_us.yaml
+output_dir: results_phase2_us/expanding
+ml_seeds: []
+models:
+  econ:
+    mean: {}
+    ar1: {}
+    ridge_bridge:
+      min_obs: 12
+  ml: {}
+  fill:
+    ar: {}

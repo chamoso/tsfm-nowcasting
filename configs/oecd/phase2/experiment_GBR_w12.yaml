@@ -1,0 +1,27 @@
+extends: configs/experiment_us.yaml
+region: GBR
+data_config: configs/oecd/data_GBR.yaml
+output_dir: results_oecd/GBR/w12
+ml_seeds: []
+training_window_quarters: 12
+models:
+  econ:
+    bridge:
+      min_obs: 8
+    midas:
+      n_lags: 9
+      min_obs: 8
+      pool: per_indicator
+    dfm:
+      k_factors: 1
+      factor_order: 2
+      min_obs: 8
+      maxiter: 200
+      min_series_obs: 24
+    mean: {}
+    ar1: {}
+    ridge_bridge:
+      min_obs: 8
+  ml: {}
+  fill:
+    ar: {}

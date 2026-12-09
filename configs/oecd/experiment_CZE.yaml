@@ -1,0 +1,36 @@
+extends: configs/experiment_us.yaml
+region: CZE
+data_config: configs/oecd/data_CZE.yaml
+output_dir: results_oecd/CZE/expanding
+ml_seeds: []
+dfm_selection:
+  k_factors:
+  - 1
+  - 2
+  factor_orders:
+  - 1
+  - 2
+  criterion: bic
+  maxiter: 200
+hybrid:
+  sources:
+  - chronos
+  - lagllama
+  - chronos2
+  - timesfm
+  - ar
+models:
+  econ:
+    bridge:
+      min_obs: 12
+    midas:
+      n_lags: 9
+      min_obs: 12
+      pool: per_indicator
+    dfm:
+      k_factors: 2
+      factor_order: 2
+      min_obs: 24
+      maxiter: 200
+      min_series_obs: 24
+  ml: {}

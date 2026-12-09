@@ -1,0 +1,24 @@
+seed: 42
+sample:
+  train_start: "1999-01-01"
+  nowcast_start: "2018-10-01"
+  nowcast_end: "2024-12-31"
+target:
+  fred_id: CLVMNACSCAB1GQEA19
+  transform: "400 * diff(log(x))"
+  reference: second_release
+series:
+  - {fred_id: LRHUTTTTEZM156S,   freq: M, tcode: 2, note: "harmonised unemployment rate"}
+  - {fred_id: CP0000EZ19M086NEST, freq: M, tcode: 5, note: "HICP all items"}
+  - {fred_id: EA19PRINTO01GYSAM, freq: M, tcode: 1, note: "industrial production, YoY growth"}
+  - {fred_id: EA19LORSGPNOSTSAM, freq: M, tcode: 1, note: "OECD reference series (GDP proxy)"}
+  - {fred_id: BSCICP03EZM665S,   freq: M, tcode: 2, note: "business confidence (CLI)"}
+  - {fred_id: CSCICP03EZM665S,   freq: M, tcode: 2, note: "consumer confidence (CLI)"}
+  - {fred_id: IRLTLT01EZM156N,   freq: M, tcode: 2, note: "long-term government bond yield"}
+  - {fred_id: MABMM301EZM189S,   freq: M, tcode: 5, note: "broad money M3"}
+  - {fred_id: EA19PIEATI01GYM,   freq: M, tcode: 1, note: "producer prices, YoY growth"}
+  - {fred_id: EXUSEU,            freq: M, tcode: 5, note: "USD/EUR spot rate"}
+cache_dir: data/raw
+processed_dir: data/processed_intl
+coverage_csv: results_intl/m0_data_coverage.csv
+download_manifest: data/raw/manifest_intl.json
